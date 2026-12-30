@@ -1,0 +1,21 @@
+name: Build GMD-API (Geode 6.2.0 / GD 2.2091)
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-win:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Geode mod
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: 6.2.0
+          cli: 4.0.0
+          target: Win64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gmd-api-win64-geode
+          path: build/*.geode
